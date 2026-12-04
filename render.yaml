@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: titan-coast-dinoworld
+    runtime: docker
+    plan: 0.5c-512mb
+    healthCheckPath: /health
+    disk:
+      name: dinoworld-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: BASE_URL
+        fromService:
+          type: web
+          name: titan-coast-dinoworld
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /app/data
+      - key: TRUST_PROXY
+        value: "1"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: ADMIN_DISCORD_IDS
+        sync: false
